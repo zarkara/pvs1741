@@ -16,4 +16,18 @@ Planned address: `offers.pvswestchase.com`
 Keep this order. A DNS record that points to GitHub before the domain is claimed can be taken over by someone else.
 
 ## Tracking
-Near the bottom of `index.html`, put the Meta Pixel ID and Google Analytics ID between the quotes. Empty means off.
+Each visitor sees an offer code that matches the ad or link they came from. The front desk records the code at checkout.
+
+| Code | Where they came from | Link to use |
+|---|---|---|
+| G50 | Google ads | `/?c=g` |
+| F50 | Facebook and Instagram ads | `/?c=f` |
+| S50 | Social posts and bio links | `/social` |
+| Y50 | YouTube | `/youtube` |
+| W50 | Westchase WOW magazine | `/wow` |
+| P50 | Flyers and partner businesses | `/flyer` |
+| N50 | Not known, or typed the address | `/` |
+
+The offer is the same for every code. A visitor who returns within 90 days on the same phone keeps their code.
+
+Google Analytics (`GA4_ID` in `index.html`) records the page view and taps on Call, Book and Directions, each with its code. `META_PIXEL_ID` is empty, which means off.

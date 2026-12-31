@@ -23,6 +23,7 @@ header a.tel{font-weight:700;text-decoration:none;white-space:nowrap;color:var(-
 .btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;text-align:center}
 .p{background:var(--cta);color:var(--ctaink)}.s{background:#fff;color:var(--ink);border:2px solid #fff}
 .small{font-size:14px;opacity:.95}
+.code{display:flex;align-items:center;gap:14px;margin:18px 0 12px;padding:12px 16px;border:2px dashed #fff;border-radius:10px;max-width:30em}.code b{font-size:30px;line-height:1.1;letter-spacing:.04em;white-space:nowrap}.code span{font-size:15px;line-height:1.4}
 section{padding:40px 0}section.alt{background:var(--alt)}
 h2{font-size:clamp(24px,4vw,31px);line-height:1.2;margin:0 0 18px;text-wrap:balance}h3{font-size:18px;margin:0 0 6px}
 .three{display:grid;gap:24px}.three p{margin:0}
@@ -39,6 +40,7 @@ footer{font-size:14px;padding:28px 0;border-top:1px solid var(--line)}footer p{m
 <header><div class="w"><a href="https://pvshospitals.com/fl/tampa/westchase-1741/" data-t="site" data-site><img src="assets/logo.png" width="890" height="390" style="width:148px;height:auto" alt="PetSmart Veterinary Services Westchase"></a><a class="tel" data-t="call" href="tel:+18137716650">(813) 771-6650</a></div></header>
 <main><div class="hero"><div class="w"><div><h1>New to Westchase? Your first vet visit is 50% off.</h1><p class="big">New-client exam: $32.50 (regular $65)</p><p>Dogs, cats and exotic pets. Walk in, call or book online.</p>
 <div class="btns"><a class="btn p" data-t="call" href="tel:+18137716650">Call (813) 771-6650</a><a class="btn s" data-t="book" data-site href="https://pvshospitals.com/fl/tampa/westchase-1741/?openModal=true">Book online</a></div>
+<div class="code"><b id="code">N50</b><span>Your 50% off code. Say it when you call, or show it at the desk. No code? You still get the discount.</span></div>
 <p class="small"><span id="now"></span>Mon, Tue, Thu, Fri and Sat, 8am to 6pm. Closed Wed and Sun.</p><p class="small">Prices subject to change. Independently owned and operated.</p></div>
 <img src="assets/hero.jpg" width="900" height="900" alt="A corgi taking a treat from a member of our team"></div></div>
 <section><div class="w"><h2>Why pet owners come here</h2><div class="three"><div><h3>Walk in whenever we’re open</h3><p>No appointment needed, including Saturday. We see sick pets and urgent problems within our hours.</p></div><div><h3>You know the price first</h3><p>The exam price is listed below, and we’ll go over the cost with you before any treatment.</p></div><div><h3>One stop inside PetSmart</h3><p>Vet care, grooming and supplies are in the same building, on W Hillsborough Ave.</p></div></div></div></section>
@@ -50,14 +52,27 @@ footer{font-size:14px;padding:28px 0;border-top:1px solid var(--line)}footer p{m
 <div class="bar"><a class="btn p" data-t="call" href="tel:+18137716650">Call now</a><a class="btn s" data-t="book" data-site href="https://pvshospitals.com/fl/tampa/westchase-1741/?openModal=true">Book online</a></div>
 <script>var HOURS={"Mon": [8, 18], "Tue": [8, 18], "Thu": [8, 18], "Fri": [8, 18], "Sat": [8, 18]};
 // Tracking: paste your IDs between the quotes to switch tracking on. Empty = off.
-var META_PIXEL_ID="", GA4_ID="";
+var META_PIXEL_ID="", GA4_ID="G-WL132Z607X";
 if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",META_PIXEL_ID);fbq("track","PageView")}
 if(GA4_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID;document.head.appendChild(g);window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA4_ID)}
+// Offer code: tells the front desk which ad or link brought this person. Letters: G Google ads, F Facebook or
+// Instagram ads, S social posts, Y YouTube, W Westchase WOW magazine, P flyers and partners, N none known.
+// An address tag (?c=g) wins, then ad tags, then the last code seen on this phone in the past 90 days.
+var CODE=(function(){var q=new URLSearchParams(location.search),c=(q.get("c")||"").toUpperCase(),src=(q.get("utm_source")||"").toLowerCase(),paid=/cpc|ppc|paid/.test((q.get("utm_medium")||"").toLowerCase()),meta=/^(facebook|fb|instagram|ig|meta)/.test(src),k="";
+if(/^[GFSYWP]$/.test(c))k=c;
+else if(q.get("gclid")||q.get("gbraid")||q.get("wbraid")||(/^google/.test(src)&&paid))k="G";
+else if(meta)k=paid?"F":"S";
+else if(q.get("fbclid"))k="S";
+else if(/^(youtube|yt)/.test(src))k="Y";
+try{var o=JSON.parse(localStorage.getItem("offer")||"null");if(k)localStorage.setItem("offer",JSON.stringify({k:k,t:Date.now()}));else if(o&&/^[GFSYWP]$/.test(o.k)&&Date.now()-o.t<7776e6)k=o.k}catch(e){}
+return (k||"N")+"50"})();
+document.getElementById("code").textContent=CODE;
+if(window.gtag)gtag("event","offer_view",{offer_code:CODE});
 // Carry the ad's campaign tags through to the main site, and record taps.
-var q=new URLSearchParams(location.search),keep=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+var q=new URLSearchParams(location.search),keep=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","gbraid","wbraid"];
 document.querySelectorAll("a[data-t]").forEach(function(a){
  if(a.dataset.site!==undefined){var u=new URL(a.href);keep.forEach(function(k){if(q.get(k))u.searchParams.set(k,q.get(k))});a.href=u}
- a.addEventListener("click",function(){var t=a.dataset.t;if(window.fbq)fbq("track",t==="call"?"Contact":t==="book"?"Schedule":"ViewContent");if(window.gtag)gtag("event",t+"_tap")})});
+ a.addEventListener("click",function(){var t=a.dataset.t;if(window.fbq)fbq("track",t==="call"?"Contact":t==="book"?"Schedule":"ViewContent");if(window.gtag)gtag("event",t+"_tap",{offer_code:CODE})})});
 // Open or closed right now, in the hospital's time zone.
 (function(){var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()),v={};p.forEach(function(x){v[x.type]=x.value});
 var d=HOURS[v.weekday],m=+v.hour*60+ +v.minute,el=document.getElementById("now");if(!el)return;
