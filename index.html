@@ -56,15 +56,16 @@ var META_PIXEL_ID="", GA4_ID="G-WL132Z607X";
 if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",META_PIXEL_ID);fbq("track","PageView")}
 if(GA4_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID;document.head.appendChild(g);window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA4_ID)}
 // Offer code: tells the front desk which ad or link brought this person. Letters: G Google ads, F Facebook or
-// Instagram ads, S social posts, Y YouTube, W Westchase WOW magazine, P flyers and partners, N none known.
+// Instagram ads, M social media posts (not S: "S50" reads as "$50"), Y YouTube, W Westchase WOW magazine, P flyers and partners, N none known.
 // An address tag (?c=g) wins, then ad tags, then the last code seen on this phone in the past 90 days.
 var CODE=(function(){var q=new URLSearchParams(location.search),c=(q.get("c")||"").toUpperCase(),src=(q.get("utm_source")||"").toLowerCase(),paid=/cpc|ppc|paid/.test((q.get("utm_medium")||"").toLowerCase()),meta=/^(facebook|fb|instagram|ig|meta)/.test(src),k="";
-if(/^[GFSYWP]$/.test(c))k=c;
+if(c==="S")c="M";
+if(/^[GFMYWP]$/.test(c))k=c;
 else if(q.get("gclid")||q.get("gbraid")||q.get("wbraid")||(/^google/.test(src)&&paid))k="G";
-else if(meta)k=paid?"F":"S";
-else if(q.get("fbclid"))k="S";
+else if(meta)k=paid?"F":"M";
+else if(q.get("fbclid"))k="M";
 else if(/^(youtube|yt)/.test(src))k="Y";
-try{var o=JSON.parse(localStorage.getItem("offer")||"null");if(k)localStorage.setItem("offer",JSON.stringify({k:k,t:Date.now()}));else if(o&&/^[GFSYWP]$/.test(o.k)&&Date.now()-o.t<7776e6)k=o.k}catch(e){}
+try{var o=JSON.parse(localStorage.getItem("offer")||"null");if(k)localStorage.setItem("offer",JSON.stringify({k:k,t:Date.now()}));else if(o&&/^[GFMYWP]$/.test(o.k)&&Date.now()-o.t<7776e6)k=o.k}catch(e){}
 return (k||"N")+"50"})();
 document.getElementById("code").textContent=CODE;
 if(window.gtag)gtag("event","offer_view",{offer_code:CODE});

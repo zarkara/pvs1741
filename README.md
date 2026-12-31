@@ -22,7 +22,7 @@ Each visitor sees an offer code that matches the ad or link they came from. The 
 |---|---|---|
 | G50 | Google ads | `/?c=g` |
 | F50 | Facebook and Instagram ads | `/?c=f` |
-| S50 | Social posts and bio links | `/social` |
+| M50 | Social posts and bio links | `/social` |
 | Y50 | YouTube | `/youtube` |
 | W50 | Westchase WOW magazine | `/wow` |
 | P50 | Flyers and partner businesses | `/flyer` |
