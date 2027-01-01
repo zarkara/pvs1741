@@ -31,3 +31,6 @@ Each visitor sees an offer code that matches the ad or link they came from. The 
 The offer is the same for every code. A visitor who returns within 90 days on the same phone keeps their code.
 
 Google Analytics (`GA4_ID` in `index.html`) records the page view and taps on Call, Book and Directions, each with its code. `META_PIXEL_ID` is empty, which means off.
+
+## Listings and partners
+The tiles above the footer link to directories and partner sites. To add one, copy a whole `<li>...</li>` line in the `partners` section of `index.html` and change its link, picture and text. Analytics records taps as `partner_tap`.
